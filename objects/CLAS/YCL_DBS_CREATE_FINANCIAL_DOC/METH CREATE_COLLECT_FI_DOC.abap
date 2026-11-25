@@ -54,12 +54,14 @@
                                   createdbyuser                = sy-uname
                                   businesstransactiontype      = 'RFBU'
                                   accountingdocumenttype       = ms_bank_doctype-collection_document_type
-                                  documentdate                 = cond #( when ms_invoice_data-querydate is iNITIAL
-                                                                         then ls_local_time_info-date
-                                                                         else ms_invoice_data-querydate )
-                                  postingdate                  = cond #( when ms_invoice_data-querydate is iNITIAL
-                                                                         then ls_local_time_info-date
-                                                                         else ms_invoice_data-querydate )
+                                  documentdate                 = COND #( WHEN ms_invoice_data-querydate IS INITIAL
+                                                                         THEN ls_local_time_info-date
+                                                                         ELSE COND #( WHEN mv_via_job = abap_true THEN ls_local_time_info-date
+                                                                                                                  ELSE ms_invoice_data-querydate ) )
+                                  postingdate                  = COND #( WHEN ms_invoice_data-querydate IS INITIAL
+                                                                         THEN ls_local_time_info-date
+                                                                         ELSE COND #( WHEN mv_via_job = abap_true THEN ls_local_time_info-date
+                                                                                                                  ELSE ms_invoice_data-querydate ) )
                                   accountingdocumentheadertext = ms_invoice_data-invoicenumber
                                   _glitems                     = VALUE #( FOR wa_glitem  IN lt_glitem  ( CORRESPONDING #( wa_glitem  MAPPING _currencyamount = _currencyamount ) ) )
                                 ).

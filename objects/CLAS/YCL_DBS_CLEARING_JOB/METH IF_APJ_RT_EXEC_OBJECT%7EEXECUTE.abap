@@ -149,7 +149,8 @@
           IF NOT line_exists( lt_messages[ type = mc_error ] ). "hata yoksa FI belgesi yarat.
             lo_fi_doc = NEW #( is_invoice_data = ls_invoice
                                is_collect_detail = lo_bank->ms_collect_detail
-                               is_bank_doctype = VALUE #( lt_bank_doctype[ companycode = ls_invoice-companycode bankinternalid = ls_invoice-bankinternalid ] OPTIONAL ) ).
+                               is_bank_doctype = VALUE #( lt_bank_doctype[ companycode = ls_invoice-companycode bankinternalid = ls_invoice-bankinternalid ] OPTIONAL )
+                               iv_via_job = abap_true ).
             lo_fi_doc->create_collect_fi_doc(
               IMPORTING
                 ev_accountingdocument = DATA(lv_collect_doc)
